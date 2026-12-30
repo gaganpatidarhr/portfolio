@@ -230,8 +230,8 @@ html,body{overflow-x:clip}
     <input name="name" placeholder="Your name" aria-label="Your name" required>
     <input name="email" type="email" placeholder="Email" aria-label="Email" required>
     <textarea name="message" rows="6" placeholder="What's on your mind?" aria-label="Message" required></textarea>
-    <button class="btn solid" type="submit">Send message</button>
-    <p class="meta" id="status" role="status">Replies usually within 48 hours, in good faith and confidence.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn solid" type="submit" value="app">Send by email</button><button class="btn" type="submit" value="gmail">Send with Gmail</button></div>
+    <p class="meta" id="status" role="status">Your email opens with the message filled in. Press send there.</p>
   </form>
 </div></section>
 
@@ -241,17 +241,15 @@ html,body{overflow-x:clip}
 const root=document.documentElement;
 try{if(localStorage.getItem('gp-theme')==='dark')root.classList.add('dark')}catch(e){}
 document.getElementById('theme').onclick=()=>{const d=root.classList.toggle('dark');try{localStorage.setItem('gp-theme',d?'dark':'light')}catch(e){}};
-document.getElementById('form').onsubmit=async e=>{
+document.getElementById('form').onsubmit=e=>{
   e.preventDefault();
-  const f=e.target,s=document.getElementById('status'),b=f.querySelector('button'),d=Object.fromEntries(new FormData(f));
-  b.disabled=true;s.textContent='Sending…';
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/goforgagan@gmail.com',{method:'POST',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New message from '+d.name+' via portfolio',_template:'table'})});
-    const j=await r.json();
-    if(!r.ok||String(j.success)!=='true')throw 0;
-    f.reset();s.textContent='Thanks, your message has been sent.';
-  }catch(err){s.textContent="Couldn't send right now. Please email goforgagan@gmail.com instead."}
-  b.disabled=false;
+  const d=Object.fromEntries(new FormData(e.target)),to='goforgagan@gmail.com';
+  const su=encodeURIComponent('Portfolio message from '+d.name),body=encodeURIComponent(d.message+'\r\n\r\n'+d.name+'\r\n'+d.email);
+  const s=document.getElementById('status');
+  if(e.submitter&&e.submitter.value==='gmail'){
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+su+'&body='+body,'_blank','noopener');
+  }else location.href='mailto:'+to+'?subject='+su+'&body='+body;
+  s.textContent='Press send in your email to deliver it. Nothing opened? Write to '+to+'.';
 };
 </script>
 <script>
