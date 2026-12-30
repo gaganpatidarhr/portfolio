@@ -82,160 +82,202 @@ html,body{overflow-x:clip}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),translate .35s ease,box-shadow .35s ease,border-color .35s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* polish */
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:6px;flex:none}
+.btn .i{margin:0 2px}
+.ib{display:block;width:46px;height:46px;padding:11px;border-radius:14px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(135deg,#c98d5a,#8a5330);box-shadow:0 10px 20px -10px #8a5330;margin-bottom:16px;flex:none;transition:transform .35s}
+.card:hover .ib{transform:rotate(-8deg) scale(1.08)}
+.top{background:linear-gradient(90deg,#22170f,#4a2f1d 55%,#22170f)}
+.top a{display:inline-flex;align-items:center}.top .right{display:flex;gap:22px}.top em{font-style:normal;color:inherit}
+nav{top:0;background:none;border:0;backdrop-filter:none;padding:10px 0}
+nav .wrap{background:linear-gradient(110deg,#2a1c12,#3d281a 60%,#5a3a23);color:#f7efe5;border-radius:99px;padding:8px 10px;gap:12px;width:calc(100% - 24px);box-shadow:0 18px 40px -20px rgba(35,20,8,.7);border:1px solid rgba(255,220,185,.18)}
+.logo{background:linear-gradient(135deg,#e3b07e,#a4653a);color:#fff;font-weight:600}
+.brand{display:flex;flex-direction:column;line-height:1.25;white-space:nowrap}.brand b{font:500 15px Fraunces,serif}.brand small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.links{gap:4px;scrollbar-width:none}
+.links a{display:inline-flex;align-items:center;padding:8px 13px;border-radius:99px;transition:background .25s,color .25s}
+.links a:hover{background:rgba(255,255,255,.12);color:#ffd9b5}
+.links a.on{background:#f7efe5;color:#2a1c12}
+#theme{border-color:rgba(255,220,185,.3);color:#f7efe5}#theme .i{margin:0}
+section{scroll-margin-top:80px;position:relative}
+.herosec{background:radial-gradient(60% 70% at 88% 20%,hsl(28 70% 68%/.28),transparent 70%),radial-gradient(45% 60% at 0% 90%,hsl(340 60% 75%/.16),transparent 70%),radial-gradient(hsl(var(--accent)/.16) 1px,transparent 1.5px) 0 0/26px 26px}
+h2 em,h1 em{background:linear-gradient(100deg,#c98d5a,#8a4f2b 50%,#c9785a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.dark h2 em,.dark h1 em{background-image:linear-gradient(100deg,#f0c193,#d08f61)}
+.open{display:inline-flex;align-items:center;gap:10px;border:1px solid hsl(var(--line));background:hsl(var(--surface));border-radius:99px;padding:7px 16px;margin-bottom:22px}
+.open i{width:8px;height:8px;border-radius:50%;background:#3fae6a;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(63,174,106,.6)}70%,100%{box-shadow:0 0 0 9px rgba(63,174,106,0)}}
+.tagline{display:inline-flex;align-items:center;color:hsl(var(--accent));background:hsl(var(--accent)/.12);border-radius:99px;padding:6px 15px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.solid{background:linear-gradient(120deg,#3a2517,#8a5330);border-color:transparent;color:#fff;box-shadow:0 14px 24px -14px #8a5330}.btn.solid:hover{color:#fff}
+.stats{gap:18px}.stat{background:hsl(var(--surface));border:1px solid hsl(var(--line));border-radius:20px;padding:24px 16px}.stat .ib{margin:0 auto 8px}
+.card{position:relative;overflow:hidden;box-shadow:0 10px 30px -24px rgba(60,35,15,.45)}
+.card:after{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#c98d5a,#8a4f2b,#c9785a);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.card:hover:after{transform:scaleX(1)}
+.card dt{display:flex;align-items:center;color:hsl(var(--accent));font-weight:600}
+.role h3{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.mono{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3a2517,#8a5330);color:#fff;font-size:21px}
+.role+.role{border-top:1px dashed hsl(var(--accent)/.4);padding-top:48px}
+.grp{display:flex;align-items:center;gap:12px;margin-top:34px}.grp .ib{margin:0;width:38px;height:38px;padding:9px;border-radius:12px}
+.rows{display:grid;gap:12px;margin-top:26px}
+.rows>*{display:flex;align-items:center;gap:14px;background:hsl(var(--surface));border:1px solid hsl(var(--line));border-radius:16px;padding:12px 16px}
+.rows .ib{margin:0;width:40px;height:40px;padding:10px}.rows small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--muted))}
+footer{background:linear-gradient(120deg,#22170f,#4a2f1d)}
+@media(max-width:1020px){.brand{display:none}.links a{padding:8px 10px}.links .i{margin:0;width:19px;height:19px}.links span{display:none}.links{justify-content:space-between;flex:1}}
+@media(max-width:620px){.top em{display:none}.top .right .i{margin-right:4px}nav .wrap{gap:6px}.logo,#theme{width:36px;height:36px}.links a{padding:8px 6px}}
 </style>
 </head>
 <body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c3 .6 4 2.8 4 6"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M14 4c3-1 6-1 6-1s0 3-1 6l-6 7-5-5zM8 11H4l3-4h4M13 16v4l4-3v-4M5 16c-1.500 1-2 5-2 5s4-.500 5-2"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6a4.500 4.500 0 0 0 6 6l-9 9a2.100 2.100 0 0 1-3-3zM14.500 6a4.500 4.500 0 0 1 4-3l-2 3 2 2 3-2"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 2 2-5a8 8 0 1 1 15-4z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7v.01M12 17v-6M12 13.500c0-3.500 5-3.500 5 0V17"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 6a4.500 4.500 0 0 1 9 2.500C21 14.500 12 20 12 20z"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M21 5h-4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6zM9 12l2 2 4-4"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></symbol></svg>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="top"><div class="wrap"><a href="tel:+919755924016">+91 97559 24016</a><a href="https://www.linkedin.com/in/gaganpatidar/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+<div class="top"><div class="wrap"><a href="tel:+919755924016"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+91 97559 24016</a><span class="right"><a href="mailto:goforgagan@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><em>goforgagan@gmail.com</em></a><a href="https://www.linkedin.com/in/gaganpatidar/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a></span></div></div>
 <nav><div class="wrap">
-  <a class="logo" href="#top">GP</a>
-  <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#initiatives">Initiatives</a><a href="#skills">Skills</a><a href="#voices">Voices</a><a href="#contact">Contact</a></div>
-  <button id="theme" aria-label="Toggle dark mode">&#9789;</button>
+  <a class="logo" href="#top" aria-label="Top">GP</a><a class="brand" href="#top"><b>Gagan Patidar</b><small>HR Business Partner</small></a>
+  <div class="links"><a href="#about" aria-label="About" title="About"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>About</span></a><a href="#experience" aria-label="Experience" title="Experience"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg><span>Experience</span></a><a href="#initiatives" aria-label="Initiatives" title="Initiatives"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><span>Initiatives</span></a><a href="#skills" aria-label="Skills" title="Skills"><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg><span>Skills</span></a><a href="#voices" aria-label="Voices" title="Voices"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Voices</span></a><a href="#contact" aria-label="Contact" title="Contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></a></div>
+  <button id="theme" aria-label="Toggle dark mode"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
 </div></nav>
 
-<section><div class="wrap hero">
+<section class="herosec"><div class="wrap hero">
   <div>
-    <p class="eyebrow">Open to new HRBP opportunities</p>
+    <p class="eyebrow open"><i></i>Open to new HRBP opportunities</p>
     <h1>People strategy,<br><em>delivered with</em> care.</h1>
     <p class="lead" style="margin-top:22px">6+ years partnering with leaders across high-growth tech companies and India GCCs, turning culture, data and AI into measurable outcomes for engagement, retention and performance.</p>
     <div class="btns">
-      <a class="btn solid" href="#experience">View my work</a>
-      <a class="btn" href="#contact">Let's connect</a>
-      <a class="btn" href="Gagan-Patidar-Resume.pdf" target="_blank">View résumé</a>
+      <a class="btn solid" href="#experience">View my work <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg> Let's connect</a>
+      <a class="btn" href="Gagan-Patidar-Resume.pdf" target="_blank"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg> View résumé</a>
     </div>
-    <p class="meta" style="margin-top:28px">Bangalore, Karnataka, India · <a href="mailto:goforgagan@gmail.com">goforgagan@gmail.com</a></p>
+    <p class="meta" style="margin-top:28px"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Bangalore, India &nbsp; <svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:goforgagan@gmail.com">goforgagan@gmail.com</a></p>
   </div>
   <div class="photo">
-    <span class="chip">Senior People Success Partner · Zinnov</span>
+    <span class="chip"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Senior People Success Partner · Zinnov</span>
     <div class="floaty"><img src="profile.jpg" alt="Gagan Patidar"></div>
-    <p class="meta">Recent impact: 2 India GCCs taken from a blank page to a working HR function</p>
+    <p class="meta"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Recent impact: 2 India GCCs taken from a blank page to a working HR function</p>
   </div>
 </div></section>
 
 <div class="alt"><div class="wrap stats">
-  <div><span class="num">6+</span>Years partnering with leaders</div>
-  <div><span class="num">200+</span>DexCare employees led as HRBP today</div>
-  <div><span class="num">2</span>India GCCs set up</div>
-  <div><span class="num">20%</span>Lift in R&amp;R ESAT at o9</div>
+  <div class="stat"><svg class="ib" aria-hidden="true"><use href="#i-award"/></svg><span class="num">6+</span>Years partnering with leaders</div>
+  <div class="stat"><svg class="ib" aria-hidden="true"><use href="#i-users"/></svg><span class="num">200+</span>DexCare employees led as HRBP today</div>
+  <div class="stat"><svg class="ib" aria-hidden="true"><use href="#i-globe"/></svg><span class="num">2</span>India GCCs set up</div>
+  <div class="stat"><svg class="ib" aria-hidden="true"><use href="#i-trend"/></svg><span class="num">20%</span>Lift in R&amp;R ESAT at o9</div>
 </div></div>
 
 <div class="marquee" aria-label="Companies and tools"><div class="track"><span>Zinnov</span><span>Contentstack</span><span>o9 Solutions</span><span>Workday</span><span>HiBob</span><span>UKG</span><span>Lattice</span><span>Greenhouse</span><span>GreytHR</span><span>Zoho</span><span>CompLogix</span><span>Slack</span><span>Looker Studio</span><span>JIRA</span><span aria-hidden="true" style="display:contents"><span>Zinnov</span><span>Contentstack</span><span>o9 Solutions</span><span>Workday</span><span>HiBob</span><span>UKG</span><span>Lattice</span><span>Greenhouse</span><span>GreytHR</span><span>Zoho</span><span>CompLogix</span><span>Slack</span><span>Looker Studio</span><span>JIRA</span></span></div></div>
 
 <section id="about"><div class="wrap">
-  <p class="eyebrow">About</p>
+  <p class="eyebrow tagline"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>About</p>
   <h2>I came into HR through<br><em>hospitality.</em> It still shows.</h2>
   <p class="lead">I treat every employee moment like a guest experience, with attention, warmth and a quiet rigour for getting the details right. I partner with leaders like a craftsman, not a checklist. And I let data, not opinion, lead the call.</p>
   <p class="meta">Believes in: slow listening, fast care · Operating mode: HRBP × People Ops</p>
   <div class="grid">
-    <div class="card"><p class="tag">2019</p><h4>Started in hospitality</h4><p>My first lessons in people came not from a classroom, but from hotel floors, reading rooms, anticipating needs, and learning that every interaction is an experience.</p></div>
-    <div class="card"><p class="tag">2021</p><h4>Crossed over into HR</h4><p>Master's in HR from IGNOU. I joined o9 Solutions as an HR Business Partner and discovered my real craft was building cultures, not policies.</p></div>
-    <div class="card"><p class="tag">2023</p><h4>Found my voice as a partner</h4><p>Designed the Passion Pursuit program, revamped Rewards &amp; Recognition, and earned 5 Thank You Awards in a year. I learned that small, human gestures scale into business outcomes.</p></div>
-    <div class="card"><p class="tag">2024</p><h4>Stepped into global HRBP</h4><p>At Contentstack, I partnered across India, US, EMEA and ROW, operating where HR Business Partnering meets People Ops, with data as my compass and empathy as my anchor.</p></div>
-    <div class="card"><p class="tag">2026</p><h4>Building GCCs at Zinnov</h4><p>Setting up India GCCs from scratch, partnering with client leadership to scale, and bringing AI into the way HR works.</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-home"/></svg><p class="tag">2019</p><h4>Started in hospitality</h4><p>My first lessons in people came not from a classroom, but from hotel floors, reading rooms, anticipating needs, and learning that every interaction is an experience.</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-users"/></svg><p class="tag">2021</p><h4>Crossed over into HR</h4><p>Master's in HR from IGNOU. I joined o9 Solutions as an HR Business Partner and discovered my real craft was building cultures, not policies.</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-heart"/></svg><p class="tag">2023</p><h4>Found my voice as a partner</h4><p>Designed the Passion Pursuit program, revamped Rewards &amp; Recognition, and earned 5 Thank You Awards in a year. I learned that small, human gestures scale into business outcomes.</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-globe"/></svg><p class="tag">2024</p><h4>Stepped into global HRBP</h4><p>At Contentstack, I partnered across India, US, EMEA and ROW, operating where HR Business Partnering meets People Ops, with data as my compass and empathy as my anchor.</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-rocket"/></svg><p class="tag">2026</p><h4>Building GCCs at Zinnov</h4><p>Setting up India GCCs from scratch, partnering with client leadership to scale, and bringing AI into the way HR works.</p></div>
   </div>
 </div></section>
 
 <section id="experience" class="alt"><div class="wrap">
-  <p class="eyebrow">Experience</p>
+  <p class="eyebrow tagline"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Experience</p>
   <h2>Case studies, <em>not bullet points.</em></h2>
 
   <div class="role">
-    <h3>Zinnov</h3>
+    <h3><span class="mono">Z</span>Zinnov</h3>
     <p class="tag">Senior People Success Partner · Clients: DexCare &amp; Chalhoub</p>
-    <p class="meta">July 2026 to Present · Bangalore, India</p>
+    <p class="meta"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>July 2026 to Present · Bangalore, India</p>
     <p class="lead">Lead HRBP for 200+ DexCare employees across the full lifecycle, and strategic partner to DexCare's CEO and Chalhoub's Country Head on people strategy for scale.</p>
     <div class="grid">
-      <div class="card"><h4>GCC setup from a blank page</h4><dl><dt>Problem</dt><dd>Two India GCCs needed a working HR function from day zero.</dd><dt>Action</dt><dd>Set up pay, benefits, policies and hire-to-retire processes.</dd><dt>Impact</dt><dd>2 India GCCs with a working HR function.</dd></dl></div>
-      <div class="card"><h4>Succession with Dex Icon</h4><dl><dt>Problem</dt><dd>High-performing managers needed a path to the next level.</dd><dt>Action</dt><dd>Ran Dex Icon, a succession-focused program.</dd><dt>Impact</dt><dd>5 of 9 moved to the next level.</dd></dl></div>
-      <div class="card"><h4>AI in the HR workflow</h4><dl><dt>Problem</dt><dd>Global engagement survey findings had to become action.</dd><dt>Action</dt><dd>Used AI to shape the findings into action plans; drive the HRMony and HR AI Squad initiatives.</dd><dt>Impact</dt><dd>Stronger action plans, with two AI agents for the HR team now being built.</dd></dl></div>
+      <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-globe"/></svg><h4>GCC setup from a blank page</h4><dl><dt><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Problem</dt><dd>Two India GCCs needed a working HR function from day zero.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Action</dt><dd>Set up pay, benefits, policies and hire-to-retire processes.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Impact</dt><dd>2 India GCCs with a working HR function.</dd></dl></div>
+      <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-award"/></svg><h4>Succession with Dex Icon</h4><dl><dt><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Problem</dt><dd>High-performing managers needed a path to the next level.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Action</dt><dd>Ran Dex Icon, a succession-focused program.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Impact</dt><dd>5 of 9 moved to the next level.</dd></dl></div>
+      <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-spark"/></svg><h4>AI in the HR workflow</h4><dl><dt><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Problem</dt><dd>Global engagement survey findings had to become action.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Action</dt><dd>Used AI to shape the findings into action plans; drive the HRMony and HR AI Squad initiatives.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Impact</dt><dd>Stronger action plans, with two AI agents for the HR team now being built.</dd></dl></div>
     </div>
     <p class="meta" style="margin-top:14px">As HR Spirit Champion, I also head manager effectiveness for a more consistent employee experience.</p>
   </div>
 
   <div class="role">
-    <h3>Contentstack Inc.</h3>
+    <h3><span class="mono">C</span>Contentstack Inc.</h3>
     <p class="tag">People Specialist (HRBP &amp; People Ops)</p>
     <p class="meta">Dec 2024 to June 2026 · Bangalore, India · Headless CMS &amp; digital experience platform</p>
     <p class="lead">Partnered with leaders for 400+ employees (about 350 in India) on attrition, hiring and succession. Built performance and compensation reviews from scratch, ran C&amp;B for 350+ employees and led the move to HiBob.</p>
     <div class="grid">
-      <div class="card"><h4>Rewards &amp; Recognition that recruiters notice</h4><dl><dt>Problem</dt><dd>R&amp;R signals were inconsistent and not aligned to business priorities, hurting motivation and survey scores.</dd><dt>Action</dt><dd>Built and scaled an R&amp;R framework with clearer criteria, manager nudges and visible storytelling across teams.</dd><dt>Impact</dt><dd>R&amp;R survey scores up by 10%.</dd></dl></div>
-      <div class="card"><h4>AI-driven pulse for faster leadership action</h4><dl><dt>Problem</dt><dd>Engagement signals arrived late, leaders were reacting to attrition, not preventing it.</dd><dt>Action</dt><dd>Launched an AI-powered daily eNPS monitor on Slack.</dd><dt>Impact</dt><dd>Leaders spot concerns early and act on data.</dd></dl></div>
-      <div class="card"><h4>DEI &amp; inclusivity, made operational</h4><dl><dt>Problem</dt><dd>Inclusion was a value, not yet a system, particularly for LGBTQ+ employees.</dd><dt>Action</dt><dd>Drove DEI initiatives and policy rollout, partnering with leaders on language, benefits and visibility.</dd><dt>Impact</dt><dd>Strengthened inclusivity and positioned the org as a more LGBTQ+ friendly workplace.</dd></dl></div>
+      <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-award"/></svg><h4>Rewards &amp; Recognition that recruiters notice</h4><dl><dt><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Problem</dt><dd>R&amp;R signals were inconsistent and not aligned to business priorities, hurting motivation and survey scores.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Action</dt><dd>Built and scaled an R&amp;R framework with clearer criteria, manager nudges and visible storytelling across teams.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Impact</dt><dd>R&amp;R survey scores up by 10%.</dd></dl></div>
+      <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-trend"/></svg><h4>AI-driven pulse for faster leadership action</h4><dl><dt><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Problem</dt><dd>Engagement signals arrived late, leaders were reacting to attrition, not preventing it.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Action</dt><dd>Launched an AI-powered daily eNPS monitor on Slack.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Impact</dt><dd>Leaders spot concerns early and act on data.</dd></dl></div>
+      <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-heart"/></svg><h4>DEI &amp; inclusivity, made operational</h4><dl><dt><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Problem</dt><dd>Inclusion was a value, not yet a system, particularly for LGBTQ+ employees.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Action</dt><dd>Drove DEI initiatives and policy rollout, partnering with leaders on language, benefits and visibility.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Impact</dt><dd>Strengthened inclusivity and positioned the org as a more LGBTQ+ friendly workplace.</dd></dl></div>
     </div>
   </div>
 
   <div class="role">
-    <h3>o9 Solutions Inc.</h3>
+    <h3><span class="mono">o9</span>o9 Solutions Inc.</h3>
     <p class="tag">Human Resource Business Partner I</p>
     <p class="meta">Sept 2021 to Dec 2024 · Bangalore, India · AI-powered planning &amp; decision-making platform</p>
     <p class="lead">HRBP for Delivery, Revenue CoE and G&amp;A (300 employees), partnering with leaders including the India MD &amp; CEO on performance, restructuring and succession.</p>
     <div class="grid">
-      <div class="card"><h4>Reducing new-joiner attrition</h4><dl><dt>Problem</dt><dd>Early attrition was eroding hiring ROI and team velocity in the first 90 days.</dd><dt>Action</dt><dd>Identified risks via data, then redesigned onboarding with structured 30/60/90 touchpoints and manager playbooks.</dd><dt>Impact</dt><dd>New-joiner attrition reduced by 3% and early productivity improved.</dd></dl></div>
-      <div class="card"><h4>Back-to-Office without the friction</h4><dl><dt>Problem</dt><dd>Polarised opinions on returning to office threatened to damage trust and culture.</dd><dt>Action</dt><dd>Led the Back-to-Office strategy (o9 Elevate), influenced leadership, ran listening forums and clear comms.</dd><dt>Impact</dt><dd>85% of employees back, with morale intact.</dd></dl></div>
-      <div class="card"><h4>Engagement that moves the score</h4><dl><dt>Problem</dt><dd>Engagement survey insights were sitting in decks, not in action.</dd><dt>Action</dt><dd>Translated insights into 30+ engagement programs, town halls and manager interventions.</dd><dt>Impact</dt><dd>Engagement up 10%, unit ESAT up 7%, R&amp;R ESAT up 20%.</dd></dl></div>
+      <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-users"/></svg><h4>Reducing new-joiner attrition</h4><dl><dt><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Problem</dt><dd>Early attrition was eroding hiring ROI and team velocity in the first 90 days.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Action</dt><dd>Identified risks via data, then redesigned onboarding with structured 30/60/90 touchpoints and manager playbooks.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Impact</dt><dd>New-joiner attrition reduced by 3% and early productivity improved.</dd></dl></div>
+      <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-home"/></svg><h4>Back-to-Office without the friction</h4><dl><dt><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Problem</dt><dd>Polarised opinions on returning to office threatened to damage trust and culture.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Action</dt><dd>Led the Back-to-Office strategy (o9 Elevate), influenced leadership, ran listening forums and clear comms.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Impact</dt><dd>85% of employees back, with morale intact.</dd></dl></div>
+      <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-trend"/></svg><h4>Engagement that moves the score</h4><dl><dt><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Problem</dt><dd>Engagement survey insights were sitting in decks, not in action.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Action</dt><dd>Translated insights into 30+ engagement programs, town halls and manager interventions.</dd><dt><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Impact</dt><dd>Engagement up 10%, unit ESAT up 7%, R&amp;R ESAT up 20%.</dd></dl></div>
     </div>
   </div>
 </div></section>
 
 <section id="initiatives"><div class="wrap">
-  <p class="eyebrow">Initiatives</p>
+  <p class="eyebrow tagline"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg>Initiatives</p>
   <h2>Programs that <em>moved the needle.</em></h2>
   <div class="grid">
-    <div class="card"><p class="tag">Succession</p><h4>Dex Icon</h4><p>A succession-focused program for high-performing managers.</p><p><strong>Outcome:</strong> 5 of 9 moved to the next level</p></div>
-    <div class="card"><p class="tag">Culture</p><h4>My Story</h4><p>A platform where leaders inspire employees at every level through their life stories.</p></div>
-    <div class="card"><p class="tag">AI in HR</p><h4>HR AI agents</h4><p>Two AI agents to support the HR team, part of the HR AI Squad initiative.</p><p><strong>Status:</strong> In progress</p></div>
-    <div class="card"><p class="tag">Leadership enablement</p><h4>Manager Playbook</h4><p>A practical, scenario-based playbook that gave managers clarity on role, expectations and people moments, rolled out across business units.</p><p><strong>Outcome:</strong> Improved leadership effectiveness and role clarity</p></div>
-    <div class="card"><p class="tag">Employee experience</p><h4>Passion Pursuit</h4><p>A program that gave people space to pursue what they love beyond work, turning hobbies into community and community into culture.</p><p><strong>Outcome:</strong> +15% employee satisfaction</p></div>
-    <div class="card"><p class="tag">Culture</p><h4>Rewards &amp; Recognition Revamp</h4><p>Reimagined how recognition flowed across teams. Recognition became an instinct, not an event.</p><p><strong>Outcome:</strong> +20% R&amp;R ESAT</p></div>
-    <div class="card"><p class="tag">Onboarding</p><h4>Campus to Corporate (C2C)</h4><p>A structured journey for campus and lateral hires, equipping new joiners with the language, networks and rituals of the company.</p><p><strong>Outcome:</strong> Higher new-hire readiness</p></div>
-    <div class="card"><p class="tag">Capability building</p><h4>Leadership Development Program</h4><p>Contributed to the LDP, building managerial capability, coaching skills and a shared language of leadership.</p><p><strong>Outcome:</strong> Stronger managerial capability</p></div>
-    <div class="card"><p class="tag">People analytics</p><h4>AI eNPS Pulse</h4><p>An AI-driven pulse that gave leaders sentiment in near real time, moving HR from reactive to predictive.</p><p><strong>Outcome:</strong> Real-time sentiment visibility</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-award"/></svg><p class="tag">Succession</p><h4>Dex Icon</h4><p>A succession-focused program for high-performing managers.</p><p><strong>Outcome:</strong> 5 of 9 moved to the next level</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-chat"/></svg><p class="tag">Culture</p><h4>My Story</h4><p>A platform where leaders inspire employees at every level through their life stories.</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-spark"/></svg><p class="tag">AI in HR</p><h4>HR AI agents</h4><p>Two AI agents to support the HR team, part of the HR AI Squad initiative.</p><p><strong>Status:</strong> In progress</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-book"/></svg><p class="tag">Leadership enablement</p><h4>Manager Playbook</h4><p>A practical, scenario-based playbook that gave managers clarity on role, expectations and people moments, rolled out across business units.</p><p><strong>Outcome:</strong> Improved leadership effectiveness and role clarity</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-heart"/></svg><p class="tag">Employee experience</p><h4>Passion Pursuit</h4><p>A program that gave people space to pursue what they love beyond work, turning hobbies into community and community into culture.</p><p><strong>Outcome:</strong> +15% employee satisfaction</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-award"/></svg><p class="tag">Culture</p><h4>Rewards &amp; Recognition Revamp</h4><p>Reimagined how recognition flowed across teams. Recognition became an instinct, not an event.</p><p><strong>Outcome:</strong> +20% R&amp;R ESAT</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-cap"/></svg><p class="tag">Onboarding</p><h4>Campus to Corporate (C2C)</h4><p>A structured journey for campus and lateral hires, equipping new joiners with the language, networks and rituals of the company.</p><p><strong>Outcome:</strong> Higher new-hire readiness</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-target"/></svg><p class="tag">Capability building</p><h4>Leadership Development Program</h4><p>Contributed to the LDP, building managerial capability, coaching skills and a shared language of leadership.</p><p><strong>Outcome:</strong> Stronger managerial capability</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-trend"/></svg><p class="tag">People analytics</p><h4>AI eNPS Pulse</h4><p>An AI-driven pulse that gave leaders sentiment in near real time, moving HR from reactive to predictive.</p><p><strong>Outcome:</strong> Real-time sentiment visibility</p></div>
   </div>
 </div></section>
 
 <section id="skills" class="alt"><div class="wrap">
-  <p class="eyebrow">Skills &amp; tools</p>
+  <p class="eyebrow tagline"><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Skills &amp; tools</p>
   <h2>Generalist depth. <em>Specialist clarity.</em></h2>
-  <h4 style="margin-top:28px">HR Business Partnering</h4>
+  <h4 class="grp"><svg class="ib" aria-hidden="true"><use href="#i-users"/></svg>HR Business Partnering</h4>
   <div class="pills"><span>Stakeholder Management</span><span>Leadership Consulting</span><span>Organisation Transformation</span><span>Talent &amp; Succession Planning</span><span>Employee Relations</span><span>Performance Management</span><span>Change Management</span><span>DEI</span></div>
-  <h4 style="margin-top:28px">GCC &amp; Analytics</h4>
+  <h4 class="grp"><svg class="ib" aria-hidden="true"><use href="#i-globe"/></svg>GCC &amp; Analytics</h4>
   <div class="pills"><span>GCC Setup</span><span>HR Policies</span><span>Labour Law Compliance (India)</span><span>HR Analytics &amp; Insights</span><span>Attrition Analysis</span><span>AI in HR</span><span>Pulse / eNPS</span></div>
-  <h4 style="margin-top:28px">Rewards &amp; Engagement</h4>
+  <h4 class="grp"><svg class="ib" aria-hidden="true"><use href="#i-award"/></svg>Rewards &amp; Engagement</h4>
   <div class="pills"><span>Compensation Benchmarking</span><span>Benefits</span><span>R&amp;R</span><span>Employee Engagement</span><span>L&amp;D</span><span>Onboarding</span></div>
-  <h4 style="margin-top:28px">Toolbox</h4>
+  <h4 class="grp"><svg class="ib" aria-hidden="true"><use href="#i-tool"/></svg>Toolbox</h4>
   <div class="pills"><span>Workday</span><span>HiBob</span><span>UKG</span><span>Lattice</span><span>Greenhouse</span><span>GreytHR</span><span>Zoho</span><span>CompLogix</span><span>JIRA</span><span>Looker Studio</span><span>Slack</span><span>G-Suite</span><span>MS Office</span><span>Asana</span><span>MailerLite</span><span>ClickUp</span><span>Emplus</span><span>Zendesk</span><span>Canva</span><span>LearnUpon</span><span>Rise Articulate</span><span>Trello</span><span>Monday</span><span>Skillcycle</span><span>DocuSign</span><span>Napkin AI</span></div>
   <div class="grid">
-    <div class="card"><p class="tag">Education</p><h4>Master's in Human Resource Management</h4><p>NCHMCT (IGNOU), Noida · 2019 to 2021</p></div>
-    <div class="card"><p class="tag">Education</p><h4>Bachelor's in Hotel Management</h4><p>IHM Guwahati · 2016 to 2019</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-cap"/></svg><p class="tag">Education</p><h4>Master's in Human Resource Management</h4><p>NCHMCT (IGNOU), Noida · 2019 to 2021</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-cap"/></svg><p class="tag">Education</p><h4>Bachelor's in Hotel Management</h4><p>IHM Guwahati · 2016 to 2019</p></div>
   </div>
 </div></section>
 
 <section id="voices"><div class="wrap">
-  <p class="eyebrow">Voices</p>
+  <p class="eyebrow tagline"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Voices</p>
   <h2>What people I've worked with <em>say.</em></h2>
   <div class="grid">
-    <div class="card"><blockquote>“Gagan is a thorough professional and one of the best HRs I have come across. Meticulous in his task, eager to learn, and a complete team player. He has done some amazing work in the onboarding process and added employee engagement to his skillset. Most importantly, he is an amazing human being and will be an asset to whichever organization he works for.”</blockquote><p><strong>Ajay Singh</strong><br>Lead, Human Resources · o9 Solutions, Inc.<br>Ajay managed Gagan directly</p></div>
-    <div class="card"><blockquote>“Gagan is a fantastic collaborator who consistently goes above and beyond to support his team. His approachable nature and willingness to help others allow him to build strong connections with stakeholders. What truly stands out is his enthusiasm for learning and growth. I highly recommend Gagan to any organization seeking a dedicated HR professional.”</blockquote><p><strong>Sweta Tharad</strong><br>B.E. | MBA | HRBP · o9 Solutions<br>Worked with Gagan on the same team</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-chat"/></svg><blockquote>“Gagan is a thorough professional and one of the best HRs I have come across. Meticulous in his task, eager to learn, and a complete team player. He has done some amazing work in the onboarding process and added employee engagement to his skillset. Most importantly, he is an amazing human being and will be an asset to whichever organization he works for.”</blockquote><p><strong>Ajay Singh</strong><br>Lead, Human Resources · o9 Solutions, Inc.<br>Ajay managed Gagan directly</p></div>
+    <div class="card"><svg class="ib" aria-hidden="true"><use href="#i-chat"/></svg><blockquote>“Gagan is a fantastic collaborator who consistently goes above and beyond to support his team. His approachable nature and willingness to help others allow him to build strong connections with stakeholders. What truly stands out is his enthusiasm for learning and growth. I highly recommend Gagan to any organization seeking a dedicated HR professional.”</blockquote><p><strong>Sweta Tharad</strong><br>B.E. | MBA | HRBP · o9 Solutions<br>Worked with Gagan on the same team</p></div>
   </div>
 </div></section>
 
 <section id="contact" class="alt"><div class="wrap two">
   <div>
-    <p class="eyebrow">Contact</p>
+    <p class="eyebrow tagline"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Contact</p>
     <h2>Let's have<br><em>a real conversation.</em></h2>
     <p class="lead">Recruiter, founder or HR peer, if you're thinking through a people problem worth solving, I'd love to hear from you.</p>
-    <p style="margin-top:24px"><a href="mailto:goforgagan@gmail.com">goforgagan@gmail.com</a><br><a href="tel:+919755924016">+91 97559 24016</a><br><a href="https://www.linkedin.com/in/gaganpatidar/" target="_blank" rel="noopener">linkedin.com/in/gaganpatidar</a><br>Bangalore, Karnataka, India</p>
+    <div class="rows"><a href="mailto:goforgagan@gmail.com"><svg class="ib" aria-hidden="true"><use href="#i-mail"/></svg><span><small>Email</small>goforgagan@gmail.com</span></a><a href="tel:+919755924016"><svg class="ib" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Phone</small>+91 97559 24016</span></a><a href="https://www.linkedin.com/in/gaganpatidar/" target="_blank" rel="noopener"><svg class="ib" aria-hidden="true"><use href="#i-in"/></svg><span><small>LinkedIn</small>in/gaganpatidar</span></a><div><svg class="ib" aria-hidden="true"><use href="#i-pin"/></svg><span><small>Based in</small>Bangalore, Karnataka, India</span></div></div>
   </div>
   <form id="form">
     <input name="name" placeholder="Your name" aria-label="Your name" required>
     <input name="email" type="email" placeholder="Email" aria-label="Email" required>
     <textarea name="message" rows="6" placeholder="What's on your mind?" aria-label="Message" required></textarea>
-    <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn solid" type="submit" value="app">Send by email</button><button class="btn" type="submit" value="gmail">Send with Gmail</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn solid" type="submit" value="app"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg> Send by email</button><button class="btn" type="submit" value="gmail"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg> Send with Gmail</button></div>
     <p class="meta" id="status" role="status">Your email opens with the message filled in. Press send there.</p>
   </form>
 </div></section>
 
-<footer><div class="wrap">People strategy delivered with care.<br>© 2026 Gagan Patidar · <a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap">People strategy delivered with care.<br>© 2026 Gagan Patidar · <a href="#top"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a></div></footer>
 
 <script>
 const root=document.documentElement;
@@ -272,6 +314,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 }
 const bar=document.getElementById('progress');
 addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h?scrollY/h:0)+')'},{passive:true});
+</script>
+<script>
+const nl=[...document.querySelectorAll('.links a')];
+const mark=()=>{let cur='';nl.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t.getBoundingClientRect().top<innerHeight*.4)cur=a.getAttribute('href')});nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===cur))};
+addEventListener('scroll',mark,{passive:true});mark();
 </script>
 </body>
 </html>
