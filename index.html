@@ -78,7 +78,7 @@ footer{background:hsl(24 38% 10%);color:#f4eee6;padding:48px 0;font-size:14px}
       <a class="btn" href="#contact">Let's connect</a>
       <a class="btn" href="Gagan-Patidar-Resume.pdf" target="_blank">View résumé</a>
     </div>
-    <p class="meta" style="margin-top:28px">Bangalore, Karnataka, India · <a href="mailto:gaganpatidar9893@gmail.com">gaganpatidar9893@gmail.com</a></p>
+    <p class="meta" style="margin-top:28px">Bangalore, Karnataka, India · <a href="mailto:goforgagan@gmail.com">goforgagan@gmail.com</a></p>
   </div>
   <div class="photo">
     <span class="chip">Senior People Success Partner · Zinnov</span>
@@ -197,7 +197,7 @@ footer{background:hsl(24 38% 10%);color:#f4eee6;padding:48px 0;font-size:14px}
     <p class="eyebrow">Contact</p>
     <h2>Let's have<br><em>a real conversation.</em></h2>
     <p class="lead">Recruiter, founder or HR peer, if you're thinking through a people problem worth solving, I'd love to hear from you.</p>
-    <p style="margin-top:24px"><a href="mailto:gaganpatidar9893@gmail.com">gaganpatidar9893@gmail.com</a><br><a href="tel:+919755924016">+91 97559 24016</a><br><a href="https://www.linkedin.com/in/gaganpatidar/" target="_blank" rel="noopener">linkedin.com/in/gaganpatidar</a><br>Bangalore, Karnataka, India</p>
+    <p style="margin-top:24px"><a href="mailto:goforgagan@gmail.com">goforgagan@gmail.com</a><br><a href="tel:+919755924016">+91 97559 24016</a><br><a href="https://www.linkedin.com/in/gaganpatidar/" target="_blank" rel="noopener">linkedin.com/in/gaganpatidar</a><br>Bangalore, Karnataka, India</p>
   </div>
   <form id="form">
     <input name="name" placeholder="Your name" aria-label="Your name" required>
@@ -219,11 +219,11 @@ document.getElementById('form').onsubmit=async e=>{
   const f=e.target,s=document.getElementById('status'),b=f.querySelector('button'),d=Object.fromEntries(new FormData(f));
   b.disabled=true;s.textContent='Sending…';
   try{
-    const r=await fetch('https://formsubmit.co/ajax/gaganpatidar9893@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New message from '+d.name+' via portfolio',_template:'table'})});
+    const r=await fetch('https://formsubmit.co/ajax/goforgagan@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New message from '+d.name+' via portfolio',_template:'table'})});
     const j=await r.json();
     if(!r.ok||String(j.success)!=='true')throw 0;
     f.reset();s.textContent='Thanks, your message has been sent.';
-  }catch(err){s.textContent="Couldn't send right now. Please email gaganpatidar9893@gmail.com instead."}
+  }catch(err){s.textContent="Couldn't send right now. Please email goforgagan@gmail.com instead."}
   b.disabled=false;
 };
 </script>
