@@ -58,9 +58,34 @@ input,textarea{width:100%;font:inherit;color:inherit;background:hsl(var(--surfac
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 footer{background:hsl(24 38% 10%);color:#f4eee6;padding:48px 0;font-size:14px}
 @media(max-width:780px){.hero,.two{grid-template-columns:1fr}section{padding:60px 0}}
+/* motion */
+html,body{overflow-x:clip}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:hsl(var(--accent));transform:scaleX(0);transform-origin:left;z-index:9}
+.floaty{position:relative;display:inline-block;width:100%;max-width:380px;animation:floaty 7s ease-in-out infinite}
+.floaty:before{content:"";position:absolute;inset:-16px;border:1px dashed hsl(var(--accent)/.55);border-radius:50%;animation:spin 40s linear infinite}
+.floaty img{display:block;position:relative;margin:0 auto}
+.photo .chip{margin-bottom:30px}.photo>.meta{margin-top:30px}
+.marquee{overflow:hidden;padding:26px 0;border-block:1px solid hsl(var(--line));-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;width:max-content;animation:marquee 40s linear infinite}
+.track span{padding-right:56px;font:400 22px Fraunces,Georgia,serif;color:hsl(var(--muted));white-space:nowrap}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.hero>div:first-child>*{animation:rise .8s cubic-bezier(.22,1,.36,1) backwards}
+.hero>div:first-child>:nth-child(2){animation-delay:.1s}.hero>div:first-child>:nth-child(3){animation-delay:.2s}.hero>div:first-child>:nth-child(4){animation-delay:.3s}.hero>div:first-child>:nth-child(5){animation-delay:.4s}
+.photo{animation:rise 1s .2s cubic-bezier(.22,1,.36,1) backwards}
+.card,.btn,.pills span{transition:translate .35s ease,box-shadow .35s ease,border-color .35s ease}
+.card:hover{translate:0 -6px;box-shadow:0 22px 40px -26px hsl(24 38% 10%/.35);border-color:hsl(var(--accent)/.55)}
+.btn:hover,.pills span:hover{translate:0 -2px;border-color:hsl(var(--accent))}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),translate .35s ease,box-shadow .35s ease,border-color .35s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body id="top">
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="top"><div class="wrap"><a href="tel:+919755924016">+91 97559 24016</a><a href="https://www.linkedin.com/in/gaganpatidar/" target="_blank" rel="noopener">LinkedIn</a></div></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">GP</a>
@@ -82,7 +107,7 @@ footer{background:hsl(24 38% 10%);color:#f4eee6;padding:48px 0;font-size:14px}
   </div>
   <div class="photo">
     <span class="chip">Senior People Success Partner · Zinnov</span>
-    <img src="profile.jpg" alt="Gagan Patidar">
+    <div class="floaty"><img src="profile.jpg" alt="Gagan Patidar"></div>
     <p class="meta">Recent impact: 2 India GCCs taken from a blank page to a working HR function</p>
   </div>
 </div></section>
@@ -93,6 +118,8 @@ footer{background:hsl(24 38% 10%);color:#f4eee6;padding:48px 0;font-size:14px}
   <div><span class="num">2</span>India GCCs set up</div>
   <div><span class="num">20%</span>Lift in R&amp;R ESAT at o9</div>
 </div></div>
+
+<div class="marquee" aria-label="Companies and tools"><div class="track"><span>Zinnov</span><span>Contentstack</span><span>o9 Solutions</span><span>Workday</span><span>HiBob</span><span>UKG</span><span>Lattice</span><span>Greenhouse</span><span>GreytHR</span><span>Zoho</span><span>CompLogix</span><span>Slack</span><span>Looker Studio</span><span>JIRA</span><span aria-hidden="true" style="display:contents"><span>Zinnov</span><span>Contentstack</span><span>o9 Solutions</span><span>Workday</span><span>HiBob</span><span>UKG</span><span>Lattice</span><span>Greenhouse</span><span>GreytHR</span><span>Zoho</span><span>CompLogix</span><span>Slack</span><span>Looker Studio</span><span>JIRA</span></span></div></div>
 
 <section id="about"><div class="wrap">
   <p class="eyebrow">About</p>
@@ -219,13 +246,34 @@ document.getElementById('form').onsubmit=async e=>{
   const f=e.target,s=document.getElementById('status'),b=f.querySelector('button'),d=Object.fromEntries(new FormData(f));
   b.disabled=true;s.textContent='Sending…';
   try{
-    const r=await fetch('https://formsubmit.co/ajax/goforgagan@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New message from '+d.name+' via portfolio',_template:'table'})});
+    const r=await fetch('https://formsubmit.co/ajax/goforgagan@gmail.com',{method:'POST',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New message from '+d.name+' via portfolio',_template:'table'})});
     const j=await r.json();
     if(!r.ok||String(j.success)!=='true')throw 0;
     f.reset();s.textContent='Thanks, your message has been sent.';
   }catch(err){s.textContent="Couldn't send right now. Please email goforgagan@gmail.com instead."}
   b.disabled=false;
 };
+</script>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach(e=>{
+    const el=e.target;io.unobserve(el);
+    if(el.classList.contains('num')){
+      const m=el.dataset.v.match(/^(\d+)(.*)$/),t0=performance.now();
+      const step=t=>{const k=Math.max(0,Math.min((t-t0)/1400,1));el.textContent=Math.round(m[1]*(1-Math.pow(1-k,3)))+m[2];if(k<1)requestAnimationFrame(step)};
+      requestAnimationFrame(step);
+    }else el.classList.add('in');
+  }),{threshold:.12});
+  document.querySelectorAll('section h2,section .eyebrow,.lead,.role h3,.card,.pills,form').forEach(el=>{
+    if(el.closest('.hero'))return;
+    el.style.transitionDelay=el.classList.contains('card')?([...el.parentNode.children].indexOf(el)%3)*.12+'s':'0s';
+    el.classList.add('reveal');io.observe(el);
+    el.addEventListener('transitionend',function done(ev){if(ev.target===el&&ev.propertyName==='opacity'){el.style.transitionDelay='';el.removeEventListener('transitionend',done)}});
+  });
+  document.querySelectorAll('.num').forEach(el=>{el.dataset.v=el.textContent;io.observe(el)});
+}
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h?scrollY/h:0)+')'},{passive:true});
 </script>
 </body>
 </html>
